@@ -1,0 +1,196 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ff9acb, #ff69b4);
+  overflow: hidden;
+  color: white;
+}
+
+/* Containers */
+.container {
+  height: 100vh;
+  width: 100%;
+  padding: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Headings */
+h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+h2 {
+  font-size: 1.7rem;
+  margin-top: 15px;
+}
+
+p {
+  font-size: 1.1rem;
+  max-width: 320px;
+}
+
+/* Buttons */
+.buttons {
+  margin-top: 30px;
+}
+
+button {
+  padding: 12px 30px;
+  border-radius: 30px;
+  border: none;
+  font-size: 1.1rem;
+  margin: 10px;
+  cursor: pointer;
+}
+
+#yes {
+  background: white;
+  color: #ff1493;
+}
+
+#no {
+  background: #ff1493;
+  color: white;
+  position: relative;
+}
+
+/* Floating hearts */
+.hearts span {
+  position: absolute;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(100vh);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+}
+
+/* Text slides */
+.text-slide {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: all 0.8s ease;
+  position: absolute;
+}
+
+.text-slide.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.next-slide {
+  position: absolute;
+  bottom: 40px;
+  background: white;
+  color: #ff1493;
+}
+
+/* Gallery */
+.cards {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  width: 160px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(255,255,255,0.5);
+  animation: pop 0.8s ease forwards;
+}
+
+.card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Mobile tweaks */
+@media (max-width: 480px) {
+  h1 { font-size: 2.1rem; }
+  h2 { font-size: 1.5rem; }
+  p  { font-size: 1rem; }
+}
+
+/* Final Image Collage */
+.collage {
+  width: 90%;
+  max-width: 360px;
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.collage-wide img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(255,255,255,0.5);
+}
+
+/* Two vertical images together */
+.collage-verticals {
+  display: flex;
+  gap: 12px;
+}
+
+.collage-verticals img {
+  width: 50%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(255,255,255,0.5);
+  animation: pop 0.8s ease forwards;
+}
+
+/* Mobile fine-tuning */
+@media (max-width: 480px) {
+  .collage {
+    max-width: 320px;
+  }
+
+  .collage-wide img {
+    height: 160px;
+  }
+
+  .collage-verticals img {
+    height: 200px;
+  }
+}
